@@ -1,0 +1,182 @@
+/* Color Scheme: Analogous (Blue, Teal, Green)
+Hex values:
+#004d40 (Dark Teal)
+#00796b (Teal)
+#388e3c (Green)
+*/
+
+:root {
+    --primary-color: #004d40; 
+    --secondary-color: #00796b;
+    --background-color: #f4f4f4;
+    --text-color: #333333;
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+/* === MOBILE FIRST (Default) === */
+html {
+    /* Required Mobile Font Size */
+    font-size: 0.75rem; 
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    line-height: 1.5; /* Between 1.4 and 1.6 */
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+}
+
+/* Header & Masthead */
+header {
+    background-color: var(--secondary-color);
+    text-align: center;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column; /* Stacked on mobile */
+    gap: 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    background: #ccc;
+    padding: 0.5rem 2rem;
+    display: inline-block;
+}
+
+.masthead {
+    background-image: url('../img/masthead-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    padding: 4rem 1rem;
+    color: white;
+    background-color: #999; /* Fallback */
+}
+
+/* Main Content Constraints */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center; /* Centered in mobile */
+}
+
+/* Images */
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    background-color: #ccc; /* Placeholder box color */
+}
+
+figcaption {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+article {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2rem;
+}
+
+/* Portfolio Grid - Mobile (1 Column) */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.card {
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #ddd;
+}
+
+.social-links a {
+    color: #666;
+    margin: 0 0.5rem;
+    font-size: 1.5rem;
+}
+
+
+/* === TABLET VIEW (35rem / 560px) === */
+@media screen and (min-width: 35rem) {
+    html {
+        /* Required Tablet Font Size */
+        font-size: 1rem; 
+    }
+
+    .nav-links {
+        flex-direction: row; /* One row for nav */
+        justify-content: center;
+    }
+
+    .article-layout {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 2rem;
+        text-align: left;
+    }
+
+    /* 40% Image, 60% Text ratio */
+    figure {
+        flex: 0 0 40%; 
+    }
+
+    .article-text {
+        flex: 0 0 60%;
+    }
+
+    /* Portfolio Grid - Tablet (2 Columns) */
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* === DESKTOP VIEW (80rem / 1280px) === */
+@media screen and (min-width: 80rem) {
+    html {
+        /* Required Desktop Font Size */
+        font-size: 1.25rem; 
+    }
+
+    main {
+        text-align: left; /* Entire content aligned left */
+    }
+
+    /* Portfolio Grid - Desktop (3 Columns) */
+    .portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
